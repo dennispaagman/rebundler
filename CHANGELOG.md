@@ -1,3 +1,11 @@
+## [1.1.0] - 2026-12-04
+
+- Add support for Bundler 4.1 `override` declarations. Previously these lines were
+  silently dropped. Overrides are now kept together at the bottom of their group, with
+  `override :all` first and the rest sorted by gem name.
+- Blank lines inside blocks are no longer indented.
+- Dependency updates.
+
 ## [1.0.0] - 2026-08-04
 
 Rebundler is 1.0 🎉 Read the announcement: [Introducing Rebundler](https://paagman.dev/introducing-rebundler/).
