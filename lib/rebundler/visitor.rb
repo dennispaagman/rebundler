@@ -14,6 +14,8 @@ module Rebundler
         @current_set.plugins << GemDeclaration.new(node:)
       when :gem
         @current_set.gems << GemDeclaration.new(node:)
+      when :override
+        @current_set.overrides << OverrideDeclaration.new(node:)
       when :git_source
         # :git_source is a special case where it's a directive with a block that
         # we don't want to add it as a set, which would happen if it's parsed in

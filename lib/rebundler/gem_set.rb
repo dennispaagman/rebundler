@@ -4,7 +4,7 @@ module Rebundler
   class GemSet
     include Comparable
 
-    attr_reader :name, :node, :plugins, :gems, :default
+    attr_reader :name, :node, :plugins, :gems, :overrides, :default
 
     def initialize(name: nil, node: nil, default: false)
       @name = name
@@ -13,6 +13,7 @@ module Rebundler
 
       @plugins = []
       @gems = []
+      @overrides = []
     end
 
     def <=>(other)

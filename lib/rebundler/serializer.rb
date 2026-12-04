@@ -27,7 +27,7 @@ module Rebundler
         depth = find_depth(node)
         tab_or_space = find_spacing_character(node)
 
-        indented_content = yield.lines.map { |line| (tab_or_space * depth) + line }.join
+        indented_content = yield.lines.map { |line| line == "\n" ? line : (tab_or_space * depth) + line }.join
 
         lines.first + indented_content + "\n" + lines.last
       else

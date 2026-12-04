@@ -83,6 +83,32 @@ class TestParserBlocks < Minitest::Test
     end
   end
 
+  def test_gemfile_with_source_cooldown
+    gemfile = <<~GEMFILE
+      source "https://rubygems.org", cooldown: 7
+
+      gem "qux"
+
+      source "https://gems.example.org", cooldown: 0 do
+        gem "waldo"
+        gem "corge"
+      end
+    GEMFILE
+
+    with_parsed_gemfile(gemfile) do |parser|
+      assert_equal <<~GEMFILE, parser.format
+        source "https://rubygems.org", cooldown: 7
+
+        gem "qux"
+
+        source "https://gems.example.org", cooldown: 0 do
+          gem "corge"
+          gem "waldo"
+        end
+      GEMFILE
+    end
+  end
+
   def test_gemfile_with_git_block
     gemfile = <<~GEMFILE
       git "https://github.com/rubocop/rubocop.git" do

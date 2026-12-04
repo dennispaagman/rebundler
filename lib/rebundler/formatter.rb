@@ -22,20 +22,11 @@ module Rebundler
       end
 
       gem_sets.sort.each do |set|
-        gem_content = [set.plugins, set.gems].map do |nodes|
-          nodes.sort.map do |gem|
-            existing_comment = Serializer.extract_comment(gem.node, comments)
-            comment = if existing_comment && !overwrite_comments
-                        existing_comment
-                      else
-                        gem.summary
-                      end
-
-            line = +Serializer.node_to_s(gem.node)
-            line << " # #{comment}" if comment
-            line
-          end.join("\n")
-        end.reject(&:empty?).join("\n\n")
+        gem_content = [
+          format_gems(set.plugins, overwrite_comments:),
+          format_gems(set.gems, overwrite_comments:),
+          format_overrides(set.overrides)
+        ].reject(&:empty?).join("\n\n")
 
         buffer << if set.node
                     Serializer.node_to_s(set.node) { gem_content }
@@ -45,6 +36,33 @@ module Rebundler
       end
 
       buffer.reject(&:empty?).join("\n\n") + "\n"
+    end
+
+    private
+
+    def format_gems(gems, overwrite_comments:)
+      gems.sort.map do |gem|
+        existing_comment = Serializer.extract_comment(gem.node, comments)
+        comment = if existing_comment && !overwrite_comments
+                    existing_comment
+                  else
+                    gem.summary
+                  end
+
+        line = +Serializer.node_to_s(gem.node)
+        line << " # #{comment}" if comment
+        line
+      end.join("\n")
+    end
+
+    def format_overrides(overrides)
+      overrides.each_with_index.sort_by { |override, index| [override.sort_key, index] }.map do |override, _|
+        comment = Serializer.extract_comment(override.node, comments)
+
+        line = +Serializer.node_to_s(override.node)
+        line << " # #{comment}" if comment
+        line
+      end.join("\n")
     end
   end
 end
