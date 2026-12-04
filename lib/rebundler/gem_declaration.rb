@@ -13,6 +13,14 @@ module Rebundler
     def name = @node.arguments.child_nodes[0].content
     def normalized_name = name.tr("-_", "").downcase
 
+    def comment
+      trailing_comment = @node.comments.find(&:trailing?)
+      return if trailing_comment.nil?
+
+      text = trailing_comment.location.slice.delete_prefix("#").strip
+      text.empty? ? nil : text
+    end
+
     def summary
       gem = find_loaded_gem || find_external_gem
 

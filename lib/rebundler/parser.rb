@@ -4,7 +4,7 @@ require "prism"
 
 module Rebundler
   class Parser
-    attr_reader :content, :frozen_string_literal, :directives, :gem_sets, :comments
+    attr_reader :content, :frozen_string_literal, :directives, :gem_sets
 
     def self.from_file(path)
       raise Rebundler::Error, "File not found: #{path}" unless File.exist?(path)
@@ -27,7 +27,6 @@ module Rebundler
       @frozen_string_literal = false
       @directives = []
       @gem_sets = [GemSet.new(default: true)]
-      @comments = []
 
       parse!
     end
@@ -35,10 +34,9 @@ module Rebundler
     private
 
     def parse!
-      parsed = Prism.parse(@content)
+      parsed = Prism.parse(@content, attach_comments: true)
 
       @frozen_string_literal = parsed.magic_comments.map(&:key).include?("frozen_string_literal")
-      @comments = parsed.comments
 
       visitor = Visitor.new(self)
       parsed.value.accept(visitor)

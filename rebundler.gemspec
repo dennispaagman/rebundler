@@ -30,7 +30,7 @@ Gem::Specification.new do |spec|
   spec.executables = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
 
-  spec.add_dependency "prism", "~> 1.9"
+  spec.add_dependency "prism", "~> 2.0"
   spec.add_dependency "zeitwerk", "~> 2.8"
 
   # For more information and examples about making a new gem, check out our
